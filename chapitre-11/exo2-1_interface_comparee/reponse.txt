@@ -1,0 +1,5 @@
+Le défaut neutre : Les méthodes qui ne sont pas nécessaires au simulateur conservent un corps par défaut. Une méthode comme GetVulkanRequirements peut ainsi fournir des exigences vides et réussir sans modifier le contrat commun ; l'appelant n'a pas à multiplier les tests selon le backend.
+
+Les crochets de test : DebugSetHead fixe directement la pose et DebugPushSample injecte un échantillon de suivi daté sans consulter l'horloge. Ces points d'entrée permettent de tester le simulateur avec des données reproductibles, sans casque ni temps réel.
+
+L'image : GetVulkanRequirements, GetVulkanPhysicalDevice, BindVulkan, CreateHmdSwapchains, SubmitEyes et GetVisibilityMask touchent aux exigences, au périphérique graphique, aux images ou à leur soumission au casque. Le simulateur n'a pas de casque ni de chaîne d'images matérielle à configurer ; il n'a donc pas besoin de ces opérations.

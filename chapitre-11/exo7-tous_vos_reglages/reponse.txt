@@ -1,0 +1,5 @@
+Le réglage fantôme : depthZeroToOne n'est que déclaré. Aucun code ne le lit, ne l'écrit ensuite ni ne l'expose par le champ d'environnement ; sa valeur ne change donc aucun comportement et donne à tort l'impression d'être un réglage actif.
+
+La lecture cachée : si le menu modifie le champ openXrLoaderPath alors que le backend relit directement NK_XR_OPENXR_LOADER, cette lecture contourne le champ. La valeur choisie dans le menu ne pilote donc pas réellement le chargement ; l'environnement reste la source effective.
+
+Le menu : cinq réglages sont classés MENU. Pour rendre les autres réglables quand c'est pertinent, il faut faire passer toutes les lectures par les champs partagés et ajouter une écriture accessible au menu ; les réglages constants ou fantômes doivent être justifiés, utilisés, ou retirés.

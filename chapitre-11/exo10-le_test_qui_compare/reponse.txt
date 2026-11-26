@@ -1,0 +1,5 @@
+Ce qui varie : si le test lisait l'horloge réelle, l'instant associé à une image dépendrait de l'heure de départ et de l'ordonnancement de l'exécution. Les mêmes images pourraient donc produire des valeurs différentes d'un lancement à l'autre.
+
+Le remède : le test n'interroge pas l'horloge. Il attribue à l'image t l'instant scripté t fois la période entière calculée depuis la cadence demandée ; la pose et son évolution sont également déterministes.
+
+La preuve : on exécute la même entrée sur les deux backends et on compare leurs sorties octet par octet. Avec la même pose et les mêmes instants scriptés, des sorties identiques démontrent que les deux calculent les mêmes positions et les mêmes résultats pour ce scénario.
