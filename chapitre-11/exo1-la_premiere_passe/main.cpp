@@ -1,4 +1,3 @@
-#include <cctype>
 #include <iostream>
 #include <set>
 #include <string>
@@ -28,55 +27,60 @@ int main()
         return 0;
     }
 
-    std::string line;
-    std::getline(std::cin, line);
-    std::vector<std::string> lines;
-    lines.reserve(lineCount);
-    for (std::size_t i = 0; i < lineCount; ++i)
-    {
-        std::getline(std::cin, line);
-        lines.push_back(line);
-    }
-
     std::size_t headerCount = 0;
     std::set<std::string> seenVariables;
     std::vector<std::string> variables;
-    for (const std::string& sourceLine : lines)
+    bool inHeader = true;
+    std::string line;
+    std::getline(std::cin, line);
+    for (std::size_t i = 0; i < lineCount; ++i)
     {
-        std::size_t first = sourceLine.find_first_not_of(" \t");
-        if (first == std::string::npos ||
-            sourceLine.compare(first, 2, "//") != 0)
+        std::getline(std::cin, line);
+        std::size_t first = line.find_first_not_of(" \t");
+        const bool isHeader = first != std::string::npos &&
+                              first + 1 < line.size() &&
+                              line[first] == '/' && line[first + 1] == '/';
+        if (!isHeader)
         {
-            break;
+            inHeader = false;
+        }
+        if (!inHeader)
+        {
+            continue;
         }
 
         ++headerCount;
-        for (std::size_t position = first; position + 3 < sourceLine.size();
-             ++position)
+        std::size_t position = first;
+        while (position + 3 < line.size())
         {
-            if (sourceLine.compare(position, 3, "NK_") != 0 ||
-                (position > 0 && isWordCharacter(sourceLine[position - 1])))
+            const bool startsVariable = line.compare(position, 3, "NK_") == 0;
+            const bool hasValidPrefix =
+                position == 0 || !isWordCharacter(line[position - 1]);
+            if (!startsVariable || !hasValidPrefix)
             {
+                ++position;
                 continue;
             }
 
             std::size_t end = position + 3;
-            while (end < sourceLine.size() &&
-                   isVariableCharacter(sourceLine[end]))
+            while (end < line.size() && isVariableCharacter(line[end]))
             {
                 ++end;
             }
-            if (end == position + 3 || end >= sourceLine.size() ||
-                sourceLine[end] != '=')
+            const bool hasName = end != position + 3;
+            const bool hasEquals = end < line.size() && line[end] == '=';
+            if (!hasName || !hasEquals)
             {
+                ++position;
                 continue;
             }
 
-            std::string name = sourceLine.substr(position, end - position);
+            std::string name = line.substr(position, end - position);
             if (seenVariables.insert(name).second)
             {
                 variables.push_back(name);
             }
+            position = end + 1;
         }
     }
 

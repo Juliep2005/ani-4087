@@ -14,6 +14,14 @@ bool isAbsolutePath(const std::string& path)
     return (!path.empty() && (path[0] == '\\' || path[0] == '/')) ||
            (path.size() >= 2 && path[1] == ':');
 }
+
+void removeCarriageReturn(std::string& line)
+{
+    if (!line.empty() && line.back() == '\r')
+    {
+        line.pop_back();
+    }
+}
 }
 
 int main()
@@ -30,8 +38,10 @@ int main()
     {
         std::string manifestPath;
         std::getline(std::cin, manifestPath);
+        removeCarriageReturn(manifestPath);
 
         std::getline(std::cin, line);
+        removeCarriageReturn(line);
         std::istringstream lineInput(line);
         int manifestLineCount = 0;
         lineInput >> manifestLineCount;
@@ -40,6 +50,7 @@ int main()
         for (int i = 0; i < manifestLineCount; ++i)
         {
             std::getline(std::cin, line);
+            removeCarriageReturn(line);
             manifest += line;
             manifest += '\n';
         }

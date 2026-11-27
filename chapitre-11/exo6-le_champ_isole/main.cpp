@@ -33,8 +33,9 @@ bool containsIdentifier(const std::string& text, const std::string& name)
 
 int main()
 {
+    char decisionMarker = '\0';
     std::size_t decisionNameCount = 0;
-    if (!(std::cin >> decisionNameCount))
+    if (!(std::cin >> decisionMarker >> decisionNameCount))
     {
         return 0;
     }
