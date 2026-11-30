@@ -1,0 +1,3 @@
+1er mesure : la première serie attend sur la synchronisation verticale. L'intervalle median est plafonné a 16666 us, soit environ 60 Hz, bien que GPU et CPU restent faibles.
+2nd mesure : couper ou desactiver la synchronisation fait tomber l'intervalle median de 16666 a 2750 us et augmenter la cadence de 59 a 363 Hz, sans rendre le traitement plus lourd.
+L'optimiseur presse : il aurait conclu que la carte ou le processeur limite, puis tente de reduire les effets ou la scene. Cette optimisation n aurait rien change a la premiere serie, car le verrou de cadence attend deja et la cadence est imposee par l affichage.

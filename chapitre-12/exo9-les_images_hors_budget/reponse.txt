@@ -1,0 +1,3 @@
+La moyenne : une moyenne seule ferait conclure que la serie reste proche du budget, alors que plusieurs images depassent nettement 11100 us.
+Reparties : les depassements sont groupés dans une longue serie consecutive, avec un debut clairement identifiable dans la liste d'images.
+Une cause possible : un pic local du chargement, une courte phase de compilation de shaders ou un évènement d'interface pourrait avoir cause cette serie hors budget.

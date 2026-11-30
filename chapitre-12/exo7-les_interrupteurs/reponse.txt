@@ -1,0 +1,3 @@
+Le classement : post_traitement coute 1140, ombres 410, textures 230, brouillard 30, puis instanciation -1220.
+La surprise : instanciation à un cout negatif parce que couper l'instanciation fait perdre du temps, notamment à cause du passage à des ordres individuels plus nombreux.
+Ce qui depend des pixels : le post_traitement grossirait si l'on montait la resolution, car il traite davantage de pixels sur chaque image.
