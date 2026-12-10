@@ -1,0 +1,18 @@
+Les classements : Les trois personnes ne classent pas les trois configurations pareil, et c'est justement ça le résultat. 
+Awa met le mouvement continu en premier, alors que Bello et Chen le mettent en dernier. Bello et Chen ont le même classement : sauts, 
+puis mélange, puis continu. La ligne IDENTIQUES NON dit donc qu'on ne peut pas trouver un classement qui vaut pour tout le monde. 
+Awa donne 8 au continu et Bello 3, la même configuration pour deux ressentis très différents.
+
+Le compromis : Le mélange est en deuxième place chez les trois personnes, et personne ne le met premier. Sa moyenne est de 6,3, contre 7,3 
+pour les sauts et 5,0 pour le continu. Ce que ça montre, c'est que la configuration qui plaît à tout le monde un peu est une configuration 
+que personne n'aime vraiment : elle satisfait moyennement tout le monde et pleinement personne. Les sauts ont la meilleure moyenne mais Awa 
+les met en dernier, donc eux non plus ne conviennent pas à tous. Chercher la configuration parfaite pour tous, c'est chercher ce qui n'existe pas. 
+C'est la raison de proposer le choix au lieu d'imposer un seul réglage. Il faut aussi dire que trois personnes ne prouvent rien en général : ici 
+elles montrent juste que les goûts peuvent s'opposer.
+
+L'ordre des essais : Les moyennes par rang d'essai baissent : 8,0 pour le premier essai, 5,6 pour le deuxième et 5,0 pour le troisième. 
+Ce qu'on essaie en dernier est donc plus mal noté, et je pense que c'est en partie la fatigue qui s'accumule et pas seulement la configuration. 
+Ça brouille mes résultats, parce que le continu a été essayé en premier par Awa, qui l'a bien noté, et plus tard par Bello et Chen, qui l'ont 
+mal noté. Je ne peux pas savoir si c'est le goût ou l'ordre. Pour éviter ça, il faut changer l'ordre d'une personne à l'autre pour que chaque 
+configuration passe aussi bien en premier qu'en dernier, laisser une vraie pause entre deux essais, et si possible séparer les essais 
+sur plusieurs jours pour que la personne reparte sans malaise.

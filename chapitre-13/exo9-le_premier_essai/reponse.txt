@@ -1,0 +1,19 @@
+Le moment d'arrêt : Il fallait arrêter à 150 secondes, au moment où l'observateur note le silence de la personne. 
+C'est le premier signe de tout le journal, donc c'est lui qui décide, pas la pâleur qui arrive à 190 secondes. 
+Si on avait continué jusqu'au bout de l'essai, on aurait laissé la personne 150 secondes de plus dans le casque (300 moins 150), 
+donc la moitié de l'essai, alors qu'elle n'allait déjà plus très bien. Et même si elle avait répondu « ça va » à ce moment-là, 
+ça n'aurait rien changé : le silence est un signe, une réponse polie n'en est pas un.
+
+La cause probable : Le silence arrive pendant le segment de 110 à 150 secondes, qui est en vitesse constante, donc un mouvement à risque faible. 
+Ce n'est pas lui qui a fait mal. Juste avant, la personne a eu 15 secondes d'accélération (de 60 à 75) puis 35 secondes de rotation (de 75 à 110),
+ce qui fait 50 secondes de conflit fort ou très fort entre les yeux et l'oreille interne. Le malaise s'accumule et 
+il met du temps à se voir : il apparaît quand le corps a déjà tout encaissé, pas forcément pendant le mouvement qui l'a causé. 
+Le calme de la vitesse constante n'a fait que laisser le temps au signe de sortir. Cela montre aussi que la rotation suivante, à 170 secondes, 
+n'aurait jamais dû avoir lieu.
+
+Les trois questions : Après l'essai, je poserais ces trois questions : « Ça va ? », puis « Sur dix, tu donnerais combien à ce confort ? », 
+puis « À quel moment précis as-tu senti que quelque chose changeait ? ». La première reçoit presque toujours « oui » par politesse, la deuxième 
+donne un chiffre qui dépend de l'humeur et de ce qu'on veut me faire plaisir, et aucune des deux ne dit où regarder dans le journal. 
+La troisième est la seule qu'on peut utiliser, parce que la personne donne un moment que je peux placer sur la ligne des segments et comparer 
+avec le premier signe que j'ai noté moi-même. Et ces questions se posent après l'essai : pendant, on regarde la personne, on ne l'interrompt 
+pas toutes les dix secondes.
