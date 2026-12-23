@@ -13,9 +13,13 @@ int main() {
     int c = 1;
     std::cin >> c;
     std::vector<std::string> couleurs(c);
-    for (int i = 0; i < c; i++) std::cin >> couleurs[i];
+    for (int i = 0; i < c; i++) {
+        std::cin >> couleurs[i];
+    }
     int n = 0;
-    if (!(std::cin >> n)) n = 0;
+    if (!(std::cin >> n)) {
+        n = 0;
+    }
 
     static const long long avant[4][2] = {{0, -1}, {-1, 0}, {0, 1}, {1, 0}};
     static const long long droite[4][2] = {{1, 0}, {0, -1}, {-1, 0}, {0, 1}};
@@ -43,7 +47,9 @@ int main() {
         long long vx = ex - hx, vy = ey - hy, vz = ez - hz;
         long long G = vx * droite[k][0] + vz * droite[k][1];
         long long F = vx * avant[k][0] + vz * avant[k][1];
-        if (-90 < G && G < 90 && -110 < vy && vy < 110 && -100 < F && F < 100) uni = true;
+        if (-90 < G && G < 90 && -110 < vy && vy < 110 && -100 < F && F < 100) {
+            uni = true;
+        }
     }
     std::printf("DESSINES %d CUBES %d\n", dessines, 3 * dessines);
     std::printf("ECRAN %s\n", uni ? "UNI" : "NORMAL");

@@ -29,7 +29,9 @@ int main() {
     std::string mode;
     int n = 0;
     std::cin >> mode;
-    if (!(std::cin >> n)) n = 0;
+    if (!(std::cin >> n)) {
+        n = 0;
+    }
     int erreurs = 0;
     for (int i = 1; i <= n; i++) {
         long long a, b;
@@ -53,15 +55,23 @@ int main() {
         const V haut = {0, 1, 0};
         V a1 = tourne(avant, x, y, z, w), h1 = tourne(haut, x, y, z, w);
         V a2 = tourne(avant, rx, ry, rz, rw), h2 = tourne(haut, rx, ry, rz, rw);
-        long long e[6] = {mille(a1.x), mille(a1.y), mille(a1.z), mille(h1.x), mille(h1.y), mille(h1.z)};
-        long long r[6] = {mille(a2.x), mille(a2.y), mille(a2.z), mille(h2.x), mille(h2.y), mille(h2.z)};
+        long long e[6] = {mille(a1.x), mille(a1.y), mille(a1.z),
+                          mille(h1.x), mille(h1.y), mille(h1.z)};
+        long long r[6] = {mille(a2.x), mille(a2.y), mille(a2.z),
+                          mille(h2.x), mille(h2.y), mille(h2.z)};
         bool avantEgal = e[0] == r[0] && e[1] == r[1] && e[2] == r[2];
         bool hautEgal = e[3] == r[3] && e[4] == r[4] && e[5] == r[5];
         const char* verdict = "JUSTE";
-        if (!avantEgal) verdict = "FAUX";
-        else if (!hautEgal) verdict = "RENVERSE";
-        if (!avantEgal || !hautEgal) erreurs++;
-        std::printf("%d ENVOYE %lld %lld %lld %lld %lld %lld\n", i, e[0], e[1], e[2], e[3], e[4], e[5]);
+        if (!avantEgal) {
+            verdict = "FAUX";
+        } else if (!hautEgal) {
+            verdict = "RENVERSE";
+        }
+        if (!avantEgal || !hautEgal) {
+            erreurs++;
+        }
+        std::printf("%d ENVOYE %lld %lld %lld %lld %lld %lld\n", i, e[0], e[1], e[2], e[3], e[4],
+                    e[5]);
         std::printf("%d RECU %lld %lld %lld %lld %lld %lld %s\n", i, r[0], r[1], r[2], r[3], r[4],
                     r[5], verdict);
     }

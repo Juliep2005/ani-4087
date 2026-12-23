@@ -7,7 +7,9 @@ int main() {
     unsigned long long M = 0;
     int n = 0;
     std::cin >> M;
-    if (!(std::cin >> n)) n = 0;
+    if (!(std::cin >> n)) {
+        n = 0;
+    }
     int recus = 0, soi = 0, invalides = 0;
     for (int i = 1; i <= n; i++) {
         int taille = 0;

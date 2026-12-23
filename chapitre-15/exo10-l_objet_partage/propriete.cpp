@@ -12,7 +12,9 @@ struct Message {
 
 int main() {
     int n = 0;
-    if (!(std::cin >> n)) n = 0;
+    if (!(std::cin >> n)) {
+        n = 0;
+    }
     std::vector<Message> messages;
     for (int i = 0; i < n; i++) {
         long long t, id, lat;
@@ -21,8 +23,9 @@ int main() {
         messages.push_back({t + lat, id, action});
     }
     // tri stable : à arrivée égale, on garde l'ordre de l'entrée
-    std::stable_sort(messages.begin(), messages.end(),
-                     [](const Message& a, const Message& b) { return a.arrivee < b.arrivee; });
+    std::stable_sort(messages.begin(), messages.end(), [](const Message& a, const Message& b) {
+        return a.arrivee < b.arrivee;
+    });
 
     long long proprietaire = 0; // 0 : l'objet est libre, il appartient à l'hôte
     int accordes = 0, refuses = 0, ignores = 0;

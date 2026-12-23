@@ -1,19 +1,5 @@
-Avec la borne : Le dernier paquet reçu est celui de 50 ms, la personne marche à 1,2 mm par 
-milliseconde. Avec la borne de 100 ms, elle continue à avancer pendant les 100 premières 
-millisecondes de silence, jusqu'à 180 mm, puis elle s'arrête net à cet endroit et reste immobile 
-pendant toute la coupure. À partir de 1100 ms, comme le silence dépasse le délai de 1000 ms, 
-elle disparaît complètement : le résultat affiche ABSENT jusqu'à 2000 ms. Le partenaire voit 
-donc quelqu'un qui marche un peu, qui se fige, puis qui n'est plus là.
+Avec la borne : Le dernier paquet reçu est celui de 50 ms, la personne marche à 1,2 mm par milliseconde. Avec la borne de 100 ms, elle continue à avancer pendant les 100 premières millisecondes de silence, jusqu'à 180 mm, puis elle s'arrête net à cet endroit et reste immobile pendant toute la coupure. À partir de 1100 ms, comme le silence dépasse le délai de 1000 ms, elle disparaît complètement : le résultat affiche ABSENT jusqu'à 2000 ms. Le partenaire voit donc quelqu'un qui marche un peu, qui se fige, puis qui n'est plus là.
 
-Sans la borne : Sans borne, la personne continue de glisser à la même vitesse sans jamais 
-s'arrêter : 1200 mm à 1000 ms, 1920 mm à 1600 ms, puis elle dépasse la demi-largeur de 2000 mm. 
-Elle sort de la salle vers 1667 ms, et à 1700 ms elle est déjà à 2040 mm, donc DEHORS, puis à 
-2400 mm à 2000 ms. Le partenaire verrait quelqu'un traverser le mur et continuer dehors, alors 
-que la vraie personne est peut-être juste restée sur place avec un WiFi qui a coupé.
+Sans la borne : Sans borne, la personne continue de glisser à la même vitesse sans jamais s'arrêter : 1200 mm à 1000 ms, 1920 mm à 1600 ms, puis elle dépasse la demi-largeur de 2000 mm. Elle sort de la salle vers 1667 ms, et à 1700 ms elle est déjà à 2040 mm, donc DEHORS, puis à 2400 mm à 2000 ms. Le partenaire verrait quelqu'un traverser le mur et continuer dehors, alors que la vraie personne est peut-être juste restée sur place avec un WiFi qui a coupé.
 
-Plausible : Une tête arrêtée est plus acceptable parce qu'une personne qui s'immobilise, ça 
-arrive tout le temps, alors qu'une tête qui glisse en ligne droite sans jamais ralentir n'est 
-pas un mouvement naturel et se remarque tout de suite. On ne devine la suite d'un mouvement que 
-sur un temps très court. Mais on finit quand même par la retirer : si on n'a plus aucune nouvelle
- depuis une seconde, c'est que la personne a sûrement disparu, et il vaut mieux ne plus la 
- dessiner que de laisser un fantôme immobile qui fait croire qu'elle est toujours là.
+Plausible : Une tête arrêtée est plus acceptable parce qu'une personne qui s'immobilise, ça arrive tout le temps, alors qu'une tête qui glisse en ligne droite sans jamais ralentir n'est pas un mouvement naturel et se remarque tout de suite. On ne devine la suite d'un mouvement que sur un temps très court. Mais on finit quand même par la retirer : si on n'a plus aucune nouvelle depuis une seconde, c'est que la personne a sûrement disparu, et il vaut mieux ne plus la dessiner que de laisser un fantôme immobile qui fait croire qu'elle est toujours là.

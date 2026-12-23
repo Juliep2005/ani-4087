@@ -9,7 +9,9 @@ struct Pose {
 
 static double ramene(double l) {
     l = std::fmod(l, 360.0);
-    if (l < 0) l += 360.0;
+    if (l < 0) {
+        l += 360.0;
+    }
     return l;
 }
 
@@ -17,9 +19,13 @@ int main() {
     int n = 0;
     std::cin >> n;
     std::vector<Pose> p(n);
-    for (int i = 0; i < n; i++) std::cin >> p[i].t >> p[i].x >> p[i].l;
+    for (int i = 0; i < n; i++) {
+        std::cin >> p[i].t >> p[i].x >> p[i].l;
+    }
     int m = 0;
-    if (!(std::cin >> m)) m = 0;
+    if (!(std::cin >> m)) {
+        m = 0;
+    }
 
     double sautBrut = 0.0, sautLisse = 0.0;
     double precBrut = 0.0, precLisse = 0.0;
@@ -29,7 +35,9 @@ int main() {
         // BRUT : la dernière pose reçue à l'instant u
         int ib = 0;
         for (int i = 0; i < n; i++) {
-            if (p[i].t <= u) ib = i;
+            if (p[i].t <= u) {
+                ib = i;
+            }
         }
         double xb = (double)p[ib].x;
         long long lb = p[ib].l;
@@ -43,7 +51,9 @@ int main() {
             l = (double)p[n - 1].l;
         } else {
             int j = 0;
-            while (j + 1 < n && p[j + 1].t <= u) j++;
+            while (j + 1 < n && p[j + 1].t <= u) {
+                j++;
+            }
             const Pose& A = p[j];
             const Pose& Bp = p[j + 1];
             double f = (double)(u - A.t) / (double)(Bp.t - A.t);
@@ -54,8 +64,12 @@ int main() {
         if (k > 0) {
             double db = std::fabs(xb - precBrut);
             double dl = std::fabs(x - precLisse);
-            if (db > sautBrut) sautBrut = db;
-            if (dl > sautLisse) sautLisse = dl;
+            if (db > sautBrut) {
+                sautBrut = db;
+            }
+            if (dl > sautLisse) {
+                sautLisse = dl;
+            }
         }
         precBrut = xb;
         precLisse = x;

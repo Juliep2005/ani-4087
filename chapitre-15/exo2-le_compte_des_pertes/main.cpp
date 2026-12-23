@@ -6,7 +6,9 @@ int main() {
     long long I, B;
     int n = 0;
     std::cin >> I >> B;
-    if (!(std::cin >> n)) n = 0;
+    if (!(std::cin >> n)) {
+        n = 0;
+    }
     std::set<long long> vus;
     for (int i = 0; i < n; i++) {
         long long x;
@@ -23,7 +25,9 @@ int main() {
         long long prec = *vus.begin();
         bool premier = true;
         for (long long x : vus) {
-            if (!premier && x - prec - 1 > m) m = x - prec - 1;
+            if (!premier && x - prec - 1 > m) {
+                m = x - prec - 1;
+            }
             premier = false;
             prec = x;
         }

@@ -13,7 +13,9 @@ int main() {
     long long T;
     int n = 0;
     std::cin >> T;
-    if (!(std::cin >> n)) n = 0;
+    if (!(std::cin >> n)) {
+        n = 0;
+    }
 
     std::vector<Hote> hotes;
     int arrivees = 0, partis = 0;
@@ -22,7 +24,9 @@ int main() {
         std::string type;
         std::cin >> t >> type;
         std::string ip, code;
-        if (type == "BALISE") std::cin >> ip >> code;
+        if (type == "BALISE") {
+            std::cin >> ip >> code;
+        }
 
         // on retire d'abord les hôtes silencieux, dans l'ordre de la liste
         std::vector<Hote> restants;

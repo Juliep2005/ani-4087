@@ -1,19 +1,5 @@
-Le silence : Quand un ordinateur est débranché, que le WiFi coupe ou qu'on ferme l'application 
-d'un coup, aucun message d'au revoir n'est envoyé. Si je comptais sur un message de départ, 
-l'hôte parti resterait dans ma liste pour toujours. La seule chose que je peux savoir, c'est 
-qu'un hôte parle encore : chaque balise remet son compteur à zéro, et quand il se tait plus 
-longtemps que le délai T, je considère qu'il est parti. Je retire donc les hôtes d'après leur âge,
-pas d'après ce qu'ils disent.
+Le silence : Quand un ordinateur est débranché, que le WiFi coupe ou qu'on ferme l'application d'un coup, aucun message d'au revoir n'est envoyé. Si je comptais sur un message de départ, l'hôte parti resterait dans ma liste pour toujours. La seule chose que je peux savoir, c'est qu'un hôte parle encore : chaque balise remet son compteur à zéro, et quand il se tait plus longtemps que le délai T, je considère qu'il est parti. Je retire donc les hôtes d'après leur âge, pas d'après ce qu'ils disent.
 
-Le délai : B02 a envoyé sa dernière balise à 1400 ms, et il n'est retiré qu'à 4500 ms, 
-donc 3100 ms plus tard, alors que T vaut 3000. Pour deux raisons. D'abord, le retrait exige un 
-âge strictement plus grand que T : à 4400 ms, l'âge de B02 vaut exactement 3000, il est encore 
-affiché dans la liste. Ensuite, le retrait ne se voit qu'au passage suivant, à l'événement qui 
-arrive : le premier événement après 4400 est à 4500, et c'est là qu'il disparaît. Un hôte parti 
-reste donc affiché un peu plus longtemps que T.
+Le délai : B02 a envoyé sa dernière balise à 1400 ms, et il n'est retiré qu'à 4500 ms, donc 3100 ms plus tard, alors que T vaut 3000. Pour deux raisons. D'abord, le retrait exige un âge strictement plus grand que T : à 4400 ms, l'âge de B02 vaut exactement 3000, il est encore affiché dans la liste. Ensuite, le retrait ne se voit qu'au passage suivant, à l'événement qui arrive : le premier événement après 4400 est à 4500, et c'est là qu'il disparaît. Un hôte parti reste donc affiché un peu plus longtemps que T.
 
-Le diagnostic : Si aucun hôte n'apparaît, je commence par essayer la connexion directe, en 
-tapant l'adresse de l'hôte à la main. Si ça marche, mon code de jeu est bon et c'est la diffusion
-qui est bloquée par le réseau, par exemple sur le WiFi de l'école. Si ça ne marche pas non plus, 
-je regarde ensuite le pare-feu et le port, puis seulement après mon propre code. Je ne soupçonne 
-pas le code en premier, parce qu'un réseau qui bloque produit exactement le même symptôme.
+Le diagnostic : Si aucun hôte n'apparaît, je commence par essayer la connexion directe, en tapant l'adresse de l'hôte à la main. Si ça marche, mon code de jeu est bon et c'est la diffusion qui est bloquée par le réseau, par exemple sur le WiFi de l'école. Si ça ne marche pas non plus, je regarde ensuite le pare-feu et le port, puis seulement après mon propre code. Je ne soupçonne pas le code en premier, parce qu'un réseau qui bloque produit exactement le même symptôme.
