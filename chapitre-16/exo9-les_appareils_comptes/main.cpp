@@ -1,3 +1,4 @@
+
 #include <iostream>
 #include <string>
 #include <sstream>
@@ -7,7 +8,7 @@
 
 using namespace std;
 
-// Vérifie si le numéro de série d'un appareil est valide.
+// Vérifie si le numéro de série est valide.
 bool serial(const string& s) {
     static const regex re(R"(^[A-Za-z0-9._-]+(:[0-9]+)?$)");
 
@@ -16,7 +17,7 @@ bool serial(const string& s) {
     }
 
     for (char c : s) {
-        if (isalnum((unsigned char) c)) {
+        if (isalnum((unsigned char)c)) {
             return true;
         }
     }
@@ -24,11 +25,61 @@ bool serial(const string& s) {
     return false;
 }
 
+// Supprime les séquences ANSI de couleur.
+string nettoyer(const string& line) {
+    string result;
+
+    for (size_t i = 0; i < line.size();) {
+        size_t j = i;
+
+        // Séquence ANSI réelle : ESC [ ... m
+        if (line[i] == '\x1b' &&
+            i + 1 < line.size() &&
+            line[i + 1] == '[') {
+
+            j = i + 2;
+
+            while (j < line.size() &&
+                   ((line[j] >= '0' && line[j] <= '9') ||
+                    line[j] == ';')) {
+                j++;
+            }
+
+            if (j < line.size() && line[j] == 'm') {
+                i = j + 1;
+                continue;
+            }
+        }
+
+        // Séquence ANSI littérale : ^[[ ... m
+        if (line.compare(i, 3, "^[ [") == 0 ||
+            line.compare(i, 3, "^[ [") == 0) {
+
+            j = i + 3;
+
+            while (j < line.size() &&
+                   ((line[j] >= '0' && line[j] <= '9') ||
+                    line[j] == ';')) {
+                j++;
+            }
+
+            if (j < line.size() && line[j] == 'm') {
+                i = j + 1;
+                continue;
+            }
+        }
+
+        result += line[i];
+        i++;
+    }
+
+    return result;
+}
+
 int main() {
     string line;
     bool header = false;
 
-    // Structure représentant un appareil.
     struct D {
         string s;
         string state;
@@ -37,51 +88,10 @@ int main() {
 
     vector<D> ds;
 
-    // Lecture et nettoyage des lignes.
+    // Lecture des lignes.
     while (getline(cin, line)) {
-        string cleaned;
+        string cleaned = nettoyer(line);
 
-        // Suppression des séquences ANSI de couleur.
-        for (size_t i = 0; i < line.size();) {
-
-            if (line[i] == '\x1b' &&
-                i + 1 < line.size() &&
-                line[i + 1] == '[') {
-
-                size_t j = i + 2;
-
-                while (j < line.size() &&
-                       ((line[j] >= '0' && line[j] <= '9') ||
-                        line[j] == ';')) {
-                    j++;
-                }
-
-                if (j < line.size() && line[j] == 'm') {
-                    i = j + 1;
-                    continue;
-                }
-            }
-
-            // Suppression des séquences ANSI écrites sous forme ^[[.
-            if (line.compare(i, 3, "^[ [") == 0) {
-                size_t j = i + 3;
-
-                while (j < line.size() &&
-                       ((line[j] >= '0' && line[j] <= '9') ||
-                        line[j] == ';')) {
-                    j++;
-                }
-
-                if (j < line.size() && line[j] == 'm') {
-                    i = j + 1;
-                    continue;
-                }
-            }
-
-            cleaned += line[i++];
-        }
-
-        // Découpage de la ligne en mots.
         istringstream ss(cleaned);
 
         vector<string> w;
@@ -91,7 +101,7 @@ int main() {
             w.push_back(x);
         }
 
-        // Recherche de l'en-tête SERIAL.
+        // Recherche de l'en-tête.
         if (!header) {
             if (!w.empty() && w[0] == "SERIAL") {
                 header = true;
@@ -100,13 +110,12 @@ int main() {
             continue;
         }
 
-        // Enregistrement des appareils détectés.
+        // Enregistrement des appareils.
         if (w.size() >= 4 && serial(w[0])) {
             ds.push_back({w[0], w[1], w.back()});
         }
     }
 
-    // Analyse des appareils.
     int ready = 0;
 
     bool una = false;
@@ -116,7 +125,8 @@ int main() {
     string abi;
     string first;
 
-    for (auto& d : ds) {
+    // Analyse des appareils.
+    for (const auto& d : ds) {
         if (d.state == "device") {
             ready++;
 
@@ -138,8 +148,8 @@ int main() {
         }
     }
 
-    // Affichage de la liste des appareils.
-    for (int i = 0; i < (int) ds.size(); i++) {
+    // Affichage des appareils.
+    for (int i = 0; i < (int)ds.size(); i++) {
         cout << i + 1 << ' '
              << ds[i].s << ' '
              << ds[i].state << '\n';
@@ -149,13 +159,17 @@ int main() {
     cout << "APPAREILS " << ds.size()
          << " PRETS " << ready << '\n';
 
-    // Détermination de l'état général.
+    // Détermination du résultat.
     if (!ready) {
-        cout << (
-            una ? "NON_AUTORISE" :
-            off ? "HORS_LIGNE" :
-                  "AUCUN"
-        ) << '\n';
+        if (una) {
+            cout << "NON_AUTORISE\n";
+        }
+        else if (off) {
+            cout << "HORS_LIGNE\n";
+        }
+        else {
+            cout << "AUCUN\n";
+        }
     }
     else if (mix) {
         cout << "ABI_MELANGEES\n";
