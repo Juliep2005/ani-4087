@@ -1,0 +1,5 @@
+Ce que j'ai mesuré : [À compléter avec les deux tailles réelles des paquets, en Ko, et les deux temps de démarrage, en ms. Indiquer ici la méthode utilisée et le nombre de démarrages effectués.]
+
+Les fausses alertes : Si je m'étais basée uniquement sur la configuration de mise au point, j'aurais considéré la scène 2 comme un problème de performance, alors que sa version livrable respecte le budget. J'aurais donc consacré du temps à optimiser une scène qui n'en avait pas besoin dans la version réellement distribuée.
+
+On mesure ce qu'on livre : À l'avenir, je mesurerai principalement la configuration Release, car c'est elle qui sera empaquetée et utilisée par les personnes qui installent l'application. La configuration Debug reste utile pour diagnostiquer le programme, mais ses performances ne représentent pas celles du produit final.

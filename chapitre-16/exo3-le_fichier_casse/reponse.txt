@@ -1,0 +1,9 @@
+La taille nulle : Je préfère ignorer un élément dont une dimension est nulle. Un objet de taille nulle serait invisible 
+dans la scène et pourrait donner l'impression que le chargement a réussi alors qu'il est inutilisable. Le signaler permet 
+de repérer le problème sans bloquer le chargement des autres éléments.
+
+L’orientation : Si le quaternion est exploitable mais n’est pas normalisé, je le corrige en divisant ses composantes par sa 
+norme. En revanche, si sa norme est presque nulle, je l’ignore, car il ne permet pas de définir une orientation fiable.
+
+La ligne tronquée : J’ignore la ligne incomplète et je signale qu’elle est tronquée. Je ne complète pas les valeurs manquantes 
+au hasard : cela risquerait de créer un objet incorrect. Le reste du fichier peut ainsi être chargé sans masquer l’erreur.

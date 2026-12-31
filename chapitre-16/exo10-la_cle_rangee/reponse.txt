@@ -1,0 +1,7 @@
+Date de création : [À compléter avec la date réelle de création de votre clé définitive.]
+
+Empreinte : [À compléter avec l'empreinte SHA-256 réelle du certificat de la clé. Ne pas inscrire le mot de passe.]
+
+Les trois copies : [Indiquer les trois emplacements réels, sur des supports ou machines distincts, en précisant lequel est hors de la machine de travail. Ne jamais placer la clé dans le dépôt Git.]
+
+Le mot de passe : [Indiquer uniquement l'endroit où le mot de passe est conservé, séparément des fichiers de clé. Ne jamais écrire le mot de passe lui-même.]
