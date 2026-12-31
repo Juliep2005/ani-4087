@@ -9,15 +9,17 @@
 using namespace std;
 
 // Vérifie si le numéro de série est valide.
-bool serial(const string& s) {
-    static const regex re(R"(^[A-Za-z0-9._-]+(:[0-9]+)?$)");
+bool serialValide(const string& s) {
+    static const regex motif(
+        R"(^[A-Za-z0-9._-]+(:[0-9]+)?$)"
+    );
 
-    if (!regex_match(s, re)) {
+    if (!regex_match(s, motif)) {
         return false;
     }
 
-    for (char c : s) {
-        if (isalnum((unsigned char)c)) {
+    for (unsigned char c : s) {
+        if (isalnum(c)) {
             return true;
         }
     }
@@ -25,158 +27,157 @@ bool serial(const string& s) {
     return false;
 }
 
-// Supprime les séquences ANSI de couleur.
-string nettoyer(const string& line) {
-    string result;
+// Retire les séquences de couleurs ANSI.
+string retirerCouleurs(const string& ligne) {
+    string resultat;
 
-    for (size_t i = 0; i < line.size();) {
+    for (size_t i = 0; i < ligne.size();) {
+        size_t debut = i;
         size_t j = i;
 
         // Séquence ANSI réelle : ESC [ ... m
-        if (line[i] == '\x1b' &&
-            i + 1 < line.size() &&
-            line[i + 1] == '[') {
+        if (ligne[i] == '\x1b' &&
+            i + 1 < ligne.size() &&
+            ligne[i + 1] == '[') {
 
             j = i + 2;
-
-            while (j < line.size() &&
-                   ((line[j] >= '0' && line[j] <= '9') ||
-                    line[j] == ';')) {
-                j++;
-            }
-
-            if (j < line.size() && line[j] == 'm') {
-                i = j + 1;
-                continue;
-            }
         }
-
         // Séquence ANSI littérale : ^[[ ... m
-        if (line.compare(i, 3, "^[ [") == 0 ||
-            line.compare(i, 3, "^[ [") == 0) {
-
+        else if (ligne.compare(i, 3, "^[[") == 0) {
             j = i + 3;
-
-            while (j < line.size() &&
-                   ((line[j] >= '0' && line[j] <= '9') ||
-                    line[j] == ';')) {
-                j++;
-            }
-
-            if (j < line.size() && line[j] == 'm') {
-                i = j + 1;
-                continue;
-            }
+        }
+        else {
+            resultat += ligne[i];
+            ++i;
+            continue;
         }
 
-        result += line[i];
-        i++;
+        while (j < ligne.size() &&
+               ((ligne[j] >= '0' && ligne[j] <= '9') ||
+                ligne[j] == ';')) {
+            ++j;
+        }
+
+        if (j < ligne.size() && ligne[j] == 'm') {
+            i = j + 1;
+        }
+        else {
+            resultat.append(ligne, debut, 1);
+            i = debut + 1;
+        }
     }
 
-    return result;
+    return resultat;
 }
 
+// Structure représentant un appareil.
+struct Appareil {
+    string serie;
+    string etat;
+    string abi;
+};
+
 int main() {
-    string line;
-    bool header = false;
+    string ligne;
+    bool enteteTrouvee = false;
 
-    struct D {
-        string s;
-        string state;
-        string abi;
-    };
+    vector<Appareil> appareils;
 
-    vector<D> ds;
+    // Lecture de toutes les lignes.
+    while (getline(cin, ligne)) {
+        string propre = retirerCouleurs(ligne);
 
-    // Lecture des lignes.
-    while (getline(cin, line)) {
-        string cleaned = nettoyer(line);
+        istringstream flux(propre);
 
-        istringstream ss(cleaned);
+        vector<string> champs;
+        string champ;
 
-        vector<string> w;
-        string x;
-
-        while (ss >> x) {
-            w.push_back(x);
+        while (flux >> champ) {
+            champs.push_back(champ);
         }
 
-        // Recherche de l'en-tête.
-        if (!header) {
-            if (!w.empty() && w[0] == "SERIAL") {
-                header = true;
+        // Recherche de l'en-tête SERIAL.
+        if (!enteteTrouvee) {
+            if (!champs.empty() && champs[0] == "SERIAL") {
+                enteteTrouvee = true;
             }
 
             continue;
         }
 
-        // Enregistrement des appareils.
-        if (w.size() >= 4 && serial(w[0])) {
-            ds.push_back({w[0], w[1], w.back()});
+        // Reconnaissance des appareils.
+        if (champs.size() >= 4 &&
+            serialValide(champs[0])) {
+
+            appareils.push_back({
+                champs[0],
+                champs[1],
+                champs.back()
+            });
         }
     }
 
-    int ready = 0;
+    int prets = 0;
 
-    bool una = false;
-    bool off = false;
-    bool mix = false;
+    bool nonAutorise = false;
+    bool horsLigne = false;
+    bool architecturesDifferentes = false;
 
-    string abi;
-    string first;
+    string premiereSerie;
+    string premiereAbi;
 
     // Analyse des appareils.
-    for (const auto& d : ds) {
-        if (d.state == "device") {
-            ready++;
+    for (const Appareil& appareil : appareils) {
+        if (appareil.etat == "device") {
+            ++prets;
 
-            if (first.empty()) {
-                first = d.s;
-                abi = d.abi;
+            if (premiereSerie.empty()) {
+                premiereSerie = appareil.serie;
+                premiereAbi = appareil.abi;
             }
-            else if (abi != d.abi) {
-                mix = true;
+            else if (appareil.abi != premiereAbi) {
+                architecturesDifferentes = true;
             }
         }
 
-        if (d.state == "unauthorized") {
-            una = true;
+        if (appareil.etat == "unauthorized") {
+            nonAutorise = true;
         }
 
-        if (d.state == "offline") {
-            off = true;
+        if (appareil.etat == "offline") {
+            horsLigne = true;
         }
     }
 
-    // Affichage des appareils.
-    for (int i = 0; i < (int)ds.size(); i++) {
+    // Affichage de la liste des appareils.
+    for (size_t i = 0; i < appareils.size(); ++i) {
         cout << i + 1 << ' '
-             << ds[i].s << ' '
-             << ds[i].state << '\n';
+             << appareils[i].serie << ' '
+             << appareils[i].etat << '\n';
     }
 
     // Affichage du bilan.
-    cout << "APPAREILS " << ds.size()
-         << " PRETS " << ready << '\n';
+    cout << "APPAREILS " << appareils.size()
+         << " PRETS " << prets << '\n';
 
-    // Détermination du résultat.
-    if (!ready) {
-        if (una) {
+    // Détermination du verdict.
+    if (prets == 0) {
+        if (nonAutorise) {
             cout << "NON_AUTORISE\n";
         }
-        else if (off) {
+        else if (horsLigne) {
             cout << "HORS_LIGNE\n";
         }
         else {
             cout << "AUCUN\n";
         }
     }
-    else if (mix) {
+    else if (architecturesDifferentes) {
         cout << "ABI_MELANGEES\n";
     }
     else {
-        cout << "CIBLE " << first
-             << ' ' << abi << '\n';
+        cout << "CIBLE " << premiereSerie
+             << ' ' << premiereAbi << '\n';
     }
 
     return 0;
